@@ -1,6 +1,7 @@
 import { Layout, Button } from 'antd';
 import { LogoutOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
+import { authService } from '../services';
 
 const { Header: AntHeader } = Layout;
 
@@ -8,7 +9,7 @@ export const Header = () => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    localStorage.removeItem('auth');
+    authService.logout();
     navigate('/');
   };
 

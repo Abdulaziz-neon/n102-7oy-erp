@@ -1,16 +1,38 @@
-import { Form, Input, Button, Card, Row, Col } from 'antd';
+import { Form, Input, Button, Card, Row, Col, message } from 'antd';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { authService } from '../../services';
 import '../../index.css';
 
 export const Login = () => {
   const navigate = useNavigate();
   const [form] = Form.useForm();
+  const [loading, setLoading] = useState(false);
 
-  const onFinish = (values: { email: string; password: string }) => {
-    console.log('Success:', values);
-    localStorage.setItem('auth', 'true');
-    navigate('/dashboard');
+  const onFinish = async (values: { email: string; password: string }) => {
+    try {
+      setLoading(true);
+      const response = await authService.login({
+        email: values.email,
+        password: values.password,
+      });
+
+      // Store tokens
+      localStorage.setItem('access_token', response.accessToken);
+      localStorage.setItem('refresh_token', response.refreshToken);
+      localStorage.setItem('auth', 'true');
+      localStorage.setItem('user', JSON.stringify(response.user));
+
+      message.success('Muvaffaqiyatli kirish!');
+      navigate('/dashboard');
+    } catch (error: any) {
+      console.error('Login error:', error);
+      const errorMessage = error.response?.data?.message || 'Loginni amalga oshirishda xato!';
+      message.error(errorMessage);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -80,9 +102,11 @@ export const Login = () => {
                   htmlType="submit"
                   block
                   size="large"
+                  loading={loading}
+                  disabled={loading}
                   style={{ fontWeight: 'bold', height: '44px', fontSize: '16px' }}
                 >
-                  Kirish
+                  {loading ? 'Kirish...' : 'Kirish'}
                 </Button>
               </Form.Item>
             </Form>

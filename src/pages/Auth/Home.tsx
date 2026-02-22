@@ -5,7 +5,7 @@ export const Home = () => {
   return (
     <div>
       <h1 style={{ fontSize: '24px', marginBottom: '24px', color: '#1f1f1f' }}>
-        Bosh sahifa
+        Home
       </h1>
       <Row gutter={[16, 16]}>
         <Col xs={24} sm={12} md={8}>
@@ -20,7 +20,7 @@ export const Home = () => {
             <div style={{ textAlign: 'center' }}>
               <CreditCardOutlined style={{ fontSize: '32px', color: '#1890ff', marginBottom: '16px' }} />
               <h3 style={{ marginBottom: '8px' }}>Card 1</h3>
-              <p style={{ color: '#666' }}>Bu yerda qandaydir ma'lumot bo'lishi mumkin</p>
+              <p style={{ color: '#666' }}>aaaaaaaaaaaa</p>
             </div>
           </Card>
         </Col>
@@ -36,7 +36,7 @@ export const Home = () => {
             <div style={{ textAlign: 'center' }}>
               <ShoppingCartOutlined style={{ fontSize: '32px', color: '#52c41a', marginBottom: '16px' }} />
               <h3 style={{ marginBottom: '8px' }}>Card 2</h3>
-              <p style={{ color: '#666' }}>Bu yerda qandaydir ma'lumot bo'lishi mumkin</p>
+              <p style={{ color: '#666' }}>bbbbbbbbbbb</p>
             </div>
           </Card>
         </Col>
@@ -52,7 +52,7 @@ export const Home = () => {
             <div style={{ textAlign: 'center' }}>
               <UserOutlined style={{ fontSize: '32px', color: '#faad14', marginBottom: '16px' }} />
               <h3 style={{ marginBottom: '8px' }}>Card 3</h3>
-              <p style={{ color: '#666' }}>Bu yerda qandaydir ma'lumot bo'lishi mumkin</p>
+              <p style={{ color: '#666' }}>ccccccccccccc</p>
             </div>
           </Card>
         </Col>
